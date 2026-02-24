@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Data Murid | SJK(T) Sungai Tok Pawang</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="container fade-in">
+        <header>
+            <h1>Sistem Data Murid</h1>
+            <p class="subtitle">SJK(T) Sungai Tok Pawang (KBD3081)</p>
+        </header>
+
+        <section class="glass-card">
+            <!-- Upload Section -->
+            <div id="upload-section" class="file-upload">
+                <i data-lucide="upload-cloud"
+                    style="width:48px;height:48px;color:var(--primary);margin-bottom:1rem;"></i>
+                <h3>Muat Naik Fail Excel</h3>
+                <p style="color:var(--text-muted);margin-top:0.5rem;">Klik di sini atau seret fail
+                    <strong>.xlsx</strong> anda ke sini
+                </p>
+                <input type="file" id="excel-upload" accept=".xlsx, .xls" style="display:none;">
+            </div>
+
+            <!-- Controls (shown after file loads) -->
+            <div id="data-controls" class="controls" style="display:none;">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="Cari nama, ID murid, No. Pengenalan...">
+                </div>
+
+                <!-- Class Filter Dropdown -->
+                <div style="position:relative;">
+                    <select id="class-filter" class="filter-select">
+                        <option value="">-- Semua Kelas --</option>
+                    </select>
+                </div>
+
+                <!-- Year Filter Dropdown -->
+                <div style="position:relative;">
+                    <select id="year-filter" class="filter-select">
+                        <option value="">-- Semua Tahun --</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="add-student-btn">
+                    <i data-lucide="plus"></i> Tambah Murid
+                </button>
+
+                <button class="btn btn-success" id="export-btn">
+                    <i data-lucide="download"></i> Eksport Excel
+                </button>
+
+                <button class="btn btn-secondary" onclick="changeFile()" title="Ganti dengan fail Excel baru">
+                    <i data-lucide="refresh-cw"></i> Tukar Fail
+                </button>
+
+                <span id="student-count" class="status-badge"
+                    style="background:var(--primary-light);color:var(--primary);">0 Murid</span>
+            </div>
+
+            <!-- Table -->
+            <div id="table-view" class="table-container" style="display:none;">
+                <table id="student-table">
+                    <thead>
+                        <tr id="table-header"></tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="no-data" style="text-align:center;padding:3rem;color:var(--text-muted);">
+                <i data-lucide="database"
+                    style="width:48px;height:48px;margin-bottom:1rem;display:block;margin-left:auto;margin-right:auto;"></i>
+                <p>Sila muat naik fail Excel untuk memulakan.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ======= Full Profile Modal ======= -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content" style="max-width:750px;">
+            <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;">
+                <h2 id="profile-name" style="font-size:1.5rem;"></h2>
+                <button class="btn btn-secondary" style="padding:0.4rem 0.75rem;" onclick="closeProfile()">✕</button>
+            </div>
+            <div id="profile-body" style="margin-top:1.5rem;"></div>
+            <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:2rem;">
+                <button class="btn btn-secondary" onclick="closeProfile()">Tutup</button>
+                <button class="btn btn-primary" id="profile-edit-btn">
+                    <i data-lucide="edit-2"></i> Edit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======= Edit / Add Modal ======= -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content" style="max-width:600px;">
+            <div class="modal-header">
+                <h2 id="modal-title">Tambah Murid Baru</h2>
+            </div>
+            <form id="student-form">
+                <div id="form-fields"></div>
+                <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+        document.getElementById('upload-section').addEventListener('click', () => {
+            document.getElementById('excel-upload').click();
+        });
+    </script>
+</body>
+
+</html>
